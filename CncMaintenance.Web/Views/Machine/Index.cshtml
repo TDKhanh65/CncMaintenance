@@ -1,0 +1,43 @@
+﻿@model List<CncMaintenance.Web.Models.Machine.MachineViewModel>
+
+@{
+    ViewData["Title"] = "Quản lý máy CNC";
+}
+
+<h2>Danh sách máy CNC</h2>
+
+<a class="btn btn-success mb-3" asp-action="Create">Thêm máy mới</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Mã máy</th>
+            <th>Tên máy</th>
+            <th>Loại máy</th>
+            <th>Hãng</th>
+            <th>Năm</th>
+            <th>Vị trí</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MachineCode</td>
+                <td>@item.MachineName</td>
+                <td>@item.TypeName</td>
+                <td>@item.Manufacturer</td>
+                <td>@item.YearOfInstall</td>
+                <td>@item.Location</td>
+                <td>@item.StatusName</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id"
+                       onclick="return confirm('Bạn có chắc muốn xóa máy này?')">Xóa</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
