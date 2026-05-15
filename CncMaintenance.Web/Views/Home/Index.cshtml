@@ -1,8 +1,77 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model CncMaintenance.Web.Models.Dashboard.DashboardOverviewViewModel
+
+@{
+    ViewData["Title"] = "Tổng quan";
+    var activeRate = Math.Round(Model.ActiveMachineRate, 1);
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="dashboard-hero">
+    <div>
+        <p class="dashboard-kicker">Hệ thống bảo trì CNC</p>
+        <h1>Tổng quan vận hành</h1>
+        <p class="dashboard-subtitle">Theo dõi tình trạng máy, cảnh báo mở và tổng chi phí bảo trì từ dữ liệu hiện tại.</p>
+    </div>
+    <div class="dashboard-hero-actions">
+        <a class="btn btn-primary" asp-controller="Machine" asp-action="Index">Xem danh sách máy</a>
+        <a class="btn btn-outline-secondary" asp-controller="Machine" asp-action="Create">Thêm máy mới</a>
+    </div>
+</section>
+
+<section class="dashboard-grid" aria-label="Chỉ số tổng quan">
+    <article class="metric-card metric-primary">
+        <span class="metric-label">Tổng số máy</span>
+        <strong>@Model.TotalMachines</strong>
+        <span class="metric-note">@activeRate% đang hoạt động</span>
+    </article>
+
+    <article class="metric-card">
+        <span class="metric-label">Đang hoạt động</span>
+        <strong>@Model.ActiveMachines</strong>
+        <span class="metric-note text-success">Sẵn sàng sản xuất</span>
+    </article>
+
+    <article class="metric-card">
+        <span class="metric-label">Đang bảo trì</span>
+        <strong>@Model.MaintenanceMachines</strong>
+        <span class="metric-note text-warning">Cần theo dõi tiến độ</span>
+    </article>
+
+    <article class="metric-card">
+        <span class="metric-label">Đang hỏng</span>
+        <strong>@Model.BrokenMachines</strong>
+        <span class="metric-note text-danger">Ưu tiên xử lý</span>
+    </article>
+</section>
+
+<section class="dashboard-panels">
+    <div class="dashboard-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="dashboard-kicker">Cảnh báo</p>
+                <h2>Tình trạng cần xử lý</h2>
+            </div>
+            <span class="status-pill">@Model.OpenAlerts cảnh báo mở</span>
+        </div>
+        <div class="alert-summary">
+            <div>
+                <span>Cảnh báo mở</span>
+                <strong>@Model.OpenAlerts</strong>
+            </div>
+            <div class="critical-alert">
+                <span>Nghiêm trọng</span>
+                <strong>@Model.CriticalAlerts</strong>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-panel">
+        <div class="panel-heading">
+            <div>
+                <p class="dashboard-kicker">Chi phí</p>
+                <h2>Tổng chi phí bảo trì</h2>
+            </div>
+        </div>
+        <p class="cost-value">@Model.TotalMaintenanceCost.ToString("N0") đ</p>
+        <p class="panel-muted">Tổng từ bảng nhật ký bảo trì.</p>
+    </div>
+</section>

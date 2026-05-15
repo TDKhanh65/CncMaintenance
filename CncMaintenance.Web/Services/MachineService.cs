@@ -7,10 +7,12 @@ using System.Data;
 public class MachineService
 {
     private readonly string _connectionString;
+    private readonly AuditService _auditService;
 
-    public MachineService(IConfiguration configuration)
+    public MachineService(IConfiguration configuration, AuditService auditService)
     {
         _connectionString = configuration.GetConnectionString("DefaultConnection")!;
+        _auditService = auditService;
     }
 
     public List<MachineViewModel> GetMachines()
@@ -111,10 +113,19 @@ public class MachineService
 
         connection.Open();
         command.ExecuteNonQuery();
+
+        _auditService.Log(
+            "CREATE",
+            "ADMIN_MACHINES",
+            model.MachineCode,
+            "machine_code,machine_name,type_id,manufacturer,year_of_install,location",
+            newValues: $"Mã máy: {model.MachineCode}; Tên máy: {model.MachineName}",
+            description: "Thêm máy CNC mới");
     }
 
     public void UpdateMachine(MachineViewModel model)
     {
+        var oldMachine = GetMachineById(model.Id);
         using var connection = new SqlConnection(_connectionString);
         using var command = new SqlCommand("sp_UpdateMachine", connection);
         command.CommandType = CommandType.StoredProcedure;
@@ -129,10 +140,20 @@ public class MachineService
 
         connection.Open();
         command.ExecuteNonQuery();
+
+        _auditService.Log(
+            "UPDATE",
+            "ADMIN_MACHINES",
+            model.Id.ToString(),
+            "machine_name,type_id,manufacturer,year_of_install,location,status",
+            oldValues: oldMachine == null ? null : $"Tên: {oldMachine.MachineName}; Trạng thái: {oldMachine.Status}",
+            newValues: $"Tên: {model.MachineName}; Trạng thái: {model.Status}",
+            description: "Cập nhật thông tin máy CNC");
     }
 
     public void DeleteMachine(long id)
     {
+        var oldMachine = GetMachineById(id);
         using var connection = new SqlConnection(_connectionString);
         using var command = new SqlCommand("sp_DeleteMachine", connection);
         command.CommandType = CommandType.StoredProcedure;
@@ -141,5 +162,12 @@ public class MachineService
 
         connection.Open();
         command.ExecuteNonQuery();
+
+        _auditService.Log(
+            "DELETE",
+            "ADMIN_MACHINES",
+            id.ToString(),
+            oldValues: oldMachine == null ? null : $"Mã máy: {oldMachine.MachineCode}; Tên máy: {oldMachine.MachineName}",
+            description: "Xóa máy CNC");
     }
 }

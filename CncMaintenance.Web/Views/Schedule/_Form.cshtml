@@ -1,0 +1,40 @@
+@model CncMaintenance.Web.Models.Schedules.MaintenanceScheduleViewModel
+
+<form method="post" class="app-form">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Máy</label>
+        <select asp-for="MachineId" class="form-control">
+            @foreach (var machine in ViewBag.Machines)
+            {
+                <option value="@machine.Id">@machine.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Công việc</label>
+        <input asp-for="TaskName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Chu kỳ ngày</label>
+        <input asp-for="FrequencyDays" class="form-control" type="number" min="1" />
+    </div>
+    <div class="mb-3">
+        <label>Ngày bảo trì cuối</label>
+        <input asp-for="LastMaintenanceDate" class="form-control" type="date" />
+    </div>
+    <div class="mb-3">
+        <label>Ngày đến hạn</label>
+        <input asp-for="NextDueDate" class="form-control" type="date" />
+    </div>
+    <div class="mb-3">
+        <label>Trạng thái</label>
+        <select asp-for="Status" class="form-control">
+            <option value="1">Đang theo dõi</option>
+            <option value="2">Đã lên lịch</option>
+            <option value="3">Quá hạn</option>
+        </select>
+    </div>
+    <button class="btn btn-primary">Lưu</button>
+    <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</form>

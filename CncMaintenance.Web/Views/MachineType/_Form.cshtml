@@ -1,0 +1,15 @@
+@model CncMaintenance.Web.Models.Machine.MachineTypeViewModel
+
+<form method="post" class="app-form">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Tên loại máy</label>
+        <input asp-for="TypeName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Mô tả</label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+    </div>
+    <button class="btn btn-primary">Lưu</button>
+    <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</form>

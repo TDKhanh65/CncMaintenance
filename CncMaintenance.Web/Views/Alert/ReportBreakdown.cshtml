@@ -1,0 +1,26 @@
+@model CncMaintenance.Web.Models.Alerts.ReportBreakdownViewModel
+
+@{
+    ViewData["Title"] = "Báo máy hỏng";
+}
+
+<h2>Báo máy hỏng</h2>
+
+<form asp-action="ReportBreakdown" method="post" class="app-form">
+    <div class="mb-3">
+        <label>Máy</label>
+        <select asp-for="MachineId" class="form-control">
+            @foreach (var machine in ViewBag.Machines)
+            {
+                <option value="@machine.Id">@machine.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Mô tả sự cố</label>
+        <textarea asp-for="IssueDescription" class="form-control" rows="4"></textarea>
+        <span asp-validation-for="IssueDescription" class="text-danger"></span>
+    </div>
+    <button class="btn btn-danger">Gửi cảnh báo</button>
+    <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</form>

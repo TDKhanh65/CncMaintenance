@@ -2,11 +2,15 @@
 
 @{
     ViewData["Title"] = "Quản lý máy CNC";
+    var canDelete = Context.Session.GetInt32("RoleId") == 1;
 }
 
 <h2>Danh sách máy CNC</h2>
 
-<a class="btn btn-success mb-3" asp-action="Create">Thêm máy mới</a>
+<div class="page-actions mb-3">
+    <a class="btn btn-success" asp-action="Create">Thêm máy mới</a>
+    <a class="btn btn-danger" asp-controller="Alert" asp-action="ReportBreakdown">Báo máy hỏng</a>
+</div>
 
 <table class="table table-bordered table-striped">
     <thead>
@@ -34,8 +38,11 @@
                 <td>@item.StatusName</td>
                 <td>
                     <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
-                    <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id"
-                       onclick="return confirm('Bạn có chắc muốn xóa máy này?')">Xóa</a>
+                    @if (canDelete)
+                    {
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id"
+                           onclick="return confirm('Bạn có chắc muốn xóa máy này?')">Xóa</a>
+                    }
                 </td>
             </tr>
         }

@@ -3,44 +3,139 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>@ViewData["Title"] - CncMaintenance.Web</title>
+    <title>@ViewData["Title"] - CNC Maintenance</title>
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/CncMaintenance.Web.styles.css" asp-append-version="true" />
 </head>
-<body>
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    var isLoginPage = ViewContext.RouteData.Values["controller"]?.ToString() == "Account"
+        && ViewContext.RouteData.Values["action"]?.ToString() == "Login";
+
+    bool HasPermission(string permissionCode)
+    {
+        var permissions = Context.Session.GetString("Permissions") ?? "";
+        return permissions
+            .Split('|', StringSplitOptions.RemoveEmptyEntries)
+            .Contains(permissionCode, StringComparer.OrdinalIgnoreCase);
+    }
+
+    string ActiveClass(params string[] controllers)
+    {
+        return controllers.Contains(currentController, StringComparer.OrdinalIgnoreCase) ? "active" : "";
+    }
+}
+<body class="@(isLoginPage ? "login-body" : "")">
+    @if (!isLoginPage)
+    {
     <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
+        <nav class="navbar navbar-expand-lg navbar-light app-navbar">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">CncMaintenance.Web</a>
+                <a class="navbar-brand app-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <span class="brand-mark">C</span>
+                    <span>CNC Maintenance</span>
+                </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
                 </button>
                 <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                     <ul class="navbar-nav flex-grow-1">
+                        @if (HasPermission("DASHBOARD_VIEW"))
+                        {
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            <a class="nav-link @ActiveClass("Home")" asp-area="" asp-controller="Home" asp-action="Index">Tổng quan</a>
+                        </li>
+                        }
+                        @if (HasPermission("MACHINE_VIEW"))
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Machine")" asp-area="" asp-controller="Machine" asp-action="Index">Máy CNC</a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                            <a class="nav-link @ActiveClass("MachineType")" asp-area="" asp-controller="MachineType" asp-action="Index">Loại máy</a>
                         </li>
+                        }
+                        @if (HasPermission("ALERT_VIEW"))
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Alert")" asp-area="" asp-controller="Alert" asp-action="Index">Cảnh báo</a>
+                        </li>
+                        }
+                        @if (HasPermission("MAINTENANCE_VIEW"))
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Maintenance")" asp-area="" asp-controller="Maintenance" asp-action="Index">Bảo trì</a>
+                        </li>
+                        }
+                        @if (HasPermission("SCHEDULE_VIEW"))
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Schedule")" asp-area="" asp-controller="Schedule" asp-action="Index">Lịch</a>
+                        </li>
+                        }
+                        @if (HasPermission("SPAREPART_VIEW"))
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("SparePart")" asp-area="" asp-controller="SparePart" asp-action="Index">Vật tư</a>
+                        </li>
+                        }
+                        @if (HasPermission("USER_MANAGE"))
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("User")" asp-area="" asp-controller="User" asp-action="Index">Người dùng</a>
+                        </li>
+                        }
+                        @if (HasPermission("ROLE_MANAGE"))
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Role")" asp-area="" asp-controller="Role" asp-action="Index">Vai trò</a>
+                        </li>
+                        }
+                        @if (HasPermission("USER_MANAGE"))
+                        {
+                        <li class="nav-item">
+                            <a class="nav-link @ActiveClass("Audit")" asp-area="" asp-controller="Audit" asp-action="Index">Lịch sử</a>
+                        </li>
+                        }
+                    </ul>
+                    <ul class="navbar-nav">
+                        @if (Context.Session.GetString("FullName") is string fullName)
+                        {
+                            <li class="nav-item">
+                                <span class="nav-link user-chip">@fullName</span>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Logout">Đăng xuất</a>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Account" asp-action="Login">Đăng nhập</a>
+                            </li>
+                        }
                     </ul>
                 </div>
             </div>
         </nav>
     </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+    }
+    <div class="container-fluid app-shell">
+        <main role="main" class="pb-4">
             @RenderBody()
         </main>
     </div>
 
+    @if (!isLoginPage)
+    {
     <footer class="border-top footer text-muted">
         <div class="container">
-            &copy; 2026 - CncMaintenance.Web - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            &copy; 2026 - CNC Maintenance
         </div>
     </footer>
+    }
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

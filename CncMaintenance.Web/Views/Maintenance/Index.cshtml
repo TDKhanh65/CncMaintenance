@@ -1,0 +1,52 @@
+@model List<CncMaintenance.Web.Models.Maintenance.MaintenanceLogViewModel>
+
+@{
+    ViewData["Title"] = "Nhật ký bảo trì";
+    var canDelete = Context.Session.GetInt32("RoleId") == 1;
+}
+
+<div class="page-heading">
+    <h2>Nhật ký bảo trì</h2>
+    <a class="btn btn-success" asp-action="Create">Tạo phiếu bảo trì</a>
+</div>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Mã phiếu</th>
+            <th>Máy</th>
+            <th>Kỹ thuật viên</th>
+            <th>Loại</th>
+            <th>Ngày tạo</th>
+            <th>Chi phí</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.LogCode</td>
+                <td>@item.MachineCode - @item.MachineName</td>
+                <td>@item.TechnicianName</td>
+                <td>@item.LogTypeName</td>
+                <td>@item.EntryDate.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.TotalCost.ToString("N0") đ</td>
+                <td>@item.StatusName</td>
+                <td>
+                    <a class="btn btn-info btn-sm" asp-action="Details" asp-route-id="@item.Id">Chi tiết</a>
+                    @if (item.Status == 1)
+                    {
+                        <a class="btn btn-primary btn-sm" asp-action="AddPart" asp-route-id="@item.Id">Thêm vật tư</a>
+                        <a class="btn btn-success btn-sm" asp-action="Complete" asp-route-id="@item.Id">Hoàn tất</a>
+                    }
+                    @if (canDelete)
+                    {
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('Xóa phiếu này?')">Xóa</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

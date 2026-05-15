@@ -1,0 +1,43 @@
+@model CncMaintenance.Web.Models.Users.LoginViewModel
+
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<div class="login-page">
+    <section class="login-showcase">
+        <div class="brand-lockup">
+            <span class="brand-mark brand-mark-lg">C</span>
+            <span>CNC Maintenance</span>
+        </div>
+        <h1>Quản lý bảo trì CNC </h1>
+        <p>Theo dõi máy, cảnh báo, lịch bảo trì, vật tư và nhật ký sửa chữa trong một màn hình làm việc rõ ràng.</p>
+        <div class="login-stats">
+            <div><strong>24/7</strong><span>Giám sát</span></div>
+            <div><strong>CNC</strong><span>Thiết bị</span></div>
+            <div><strong>PM</strong><span>Bảo trì</span></div>
+        </div>
+    </section>
+
+    <section class="login-card">
+        <p class="dashboard-kicker">Chào mừng trở lại</p>
+        <h2>Đăng nhập</h2>
+
+        @if (ViewBag.Error != null)
+        {
+            <div class="alert alert-danger">@ViewBag.Error</div>
+        }
+
+        <form asp-action="Login" method="post">
+            <div class="mb-3">
+                <label>Tên đăng nhập</label>
+                <input asp-for="Username" class="form-control" autofocus />
+            </div>
+            <div class="mb-3">
+                <label>Mật khẩu</label>
+                <input asp-for="Password" class="form-control" type="password" />
+            </div>
+            <button class="btn btn-primary w-100">Đăng nhập</button>
+        </form>
+    </section>
+</div>

@@ -1,0 +1,46 @@
+@model List<CncMaintenance.Web.Models.Audit.AuditLogViewModel>
+
+@{
+    ViewData["Title"] = "Lịch sử thao tác";
+}
+
+<div class="page-heading">
+    <h2>Lịch sử thao tác</h2>
+</div>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Thời gian</th>
+            <th>Người thao tác</th>
+            <th>Hành động</th>
+            <th>Bảng</th>
+            <th>Record</th>
+            <th>Cột thay đổi</th>
+            <th>Nội dung</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CreatedAt.ToString("dd/MM/yyyy HH:mm:ss")</td>
+                <td>
+                    <strong>@(item.FullName ?? item.UserName ?? "-")</strong>
+                    <div class="text-muted small">@item.RoleName</div>
+                </td>
+                <td>@item.ActionName</td>
+                <td>@item.TableName</td>
+                <td>@item.RecordId</td>
+                <td>@item.ChangedColumns</td>
+                <td>
+                    <div>@item.Description</div>
+                    @if (!string.IsNullOrWhiteSpace(item.NewValues))
+                    {
+                        <div class="text-muted small">@item.NewValues</div>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

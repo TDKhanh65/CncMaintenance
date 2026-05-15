@@ -1,0 +1,46 @@
+@model List<CncMaintenance.Web.Models.Users.UserViewModel>
+
+@{
+    ViewData["Title"] = "Người dùng";
+    var canDelete = Context.Session.GetInt32("RoleId") == 1;
+}
+
+<div class="page-heading">
+    <h2>Người dùng</h2>
+    <a class="btn btn-success" asp-action="Create">Thêm người dùng</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Tài khoản</th>
+            <th>Họ tên</th>
+            <th>Vai trò</th>
+            <th>Liên hệ</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Username</td>
+                <td>@item.FullName</td>
+                <td>@item.RoleName</td>
+                <td>
+                    <div>@item.Phone</div>
+                    <div class="text-muted small">@item.Email</div>
+                </td>
+                <td>@(item.IsActive ? "Hoạt động" : "Khóa")</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+                    @if (canDelete)
+                    {
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('Xóa người dùng này?')">Xóa</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

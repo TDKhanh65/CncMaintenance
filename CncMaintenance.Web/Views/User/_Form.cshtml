@@ -1,0 +1,51 @@
+@model CncMaintenance.Web.Models.Users.UserViewModel
+
+<form method="post" class="app-form">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Tên đăng nhập</label>
+        @if (Model.Id > 0)
+        {
+            <input asp-for="Username" class="form-control" readonly />
+        }
+        else
+        {
+            <input asp-for="Username" class="form-control" />
+        }
+    </div>
+    <div class="mb-3">
+        <label>Mật khẩu</label>
+        <input asp-for="PasswordHash" class="form-control" type="password" placeholder="@(Model.Id > 0 ? "Để trống nếu không đổi" : "")" />
+    </div>
+    <div class="mb-3">
+        <label>Họ tên</label>
+        <input asp-for="FullName" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Vai trò</label>
+        <select asp-for="RoleId" class="form-control">
+            @foreach (var role in ViewBag.Roles)
+            {
+                <option value="@role.Id">@role.Name</option>
+            }
+        </select>
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label class="form-check-label">Hoạt động</label>
+    </div>
+    <div class="mb-3">
+        <label>Số điện thoại</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+    <div class="mb-3">
+        <label>Địa chỉ</label>
+        <input asp-for="Address" class="form-control" />
+    </div>
+    <button class="btn btn-primary">Lưu</button>
+    <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</form>

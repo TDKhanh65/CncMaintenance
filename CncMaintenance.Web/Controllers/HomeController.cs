@@ -1,4 +1,5 @@
 using CncMaintenance.Web.Models;
+using CncMaintenance.Web.Services;
 using Microsoft.AspNetCore.Mvc;
 using System.Diagnostics;
 
@@ -7,18 +8,26 @@ namespace CncMaintenance.Web.Controllers
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
+        private readonly DashboardService _dashboardService;
 
-        public HomeController(ILogger<HomeController> logger)
+        public HomeController(ILogger<HomeController> logger, DashboardService dashboardService)
         {
             _logger = logger;
+            _dashboardService = dashboardService;
         }
 
         public IActionResult Index()
         {
-            return View();
+            var overview = _dashboardService.GetOverview();
+            return View(overview);
         }
 
         public IActionResult Privacy()
+        {
+            return View();
+        }
+
+        public IActionResult AccessDenied()
         {
             return View();
         }

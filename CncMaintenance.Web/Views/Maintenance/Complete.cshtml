@@ -1,0 +1,21 @@
+@model CncMaintenance.Web.Models.Maintenance.CompleteMaintenanceLogViewModel
+
+@{
+    ViewData["Title"] = "Hoàn tất phiếu";
+}
+
+<h2>Hoàn tất phiếu bảo trì</h2>
+
+<form asp-action="Complete" method="post" class="app-form">
+    <input type="hidden" asp-for="MaintenanceLogId" />
+    <div class="mb-3">
+        <label>Giải pháp xử lý</label>
+        <textarea asp-for="SolutionDescription" class="form-control" rows="4"></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Chi phí nhân công</label>
+        <input asp-for="LaborCost" class="form-control" type="number" min="0" step="1000" />
+    </div>
+    <button class="btn btn-success">Hoàn tất</button>
+    <a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.MaintenanceLogId">Quay lại</a>
+</form>

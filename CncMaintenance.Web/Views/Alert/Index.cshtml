@@ -1,0 +1,62 @@
+@model List<CncMaintenance.Web.Models.Alerts.MachineAlertViewModel>
+
+@{
+    ViewData["Title"] = "Cảnh báo";
+}
+
+<div class="page-heading">
+    <h2>Cảnh báo máy CNC</h2>
+    <div class="page-actions">
+        <a class="btn btn-danger" asp-action="ReportBreakdown">Báo máy hỏng</a>
+        <form asp-action="GenerateOverdue" method="post">
+            <button class="btn btn-outline-primary">Tạo cảnh báo quá hạn</button>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Máy</th>
+            <th>Loại</th>
+            <th>Mức độ</th>
+            <th>Tiêu đề</th>
+            <th>Ngày phát hiện</th>
+            <th>Trạng thái</th>
+            <th>Tạo phiếu sửa</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.AlertCode</td>
+                <td>@item.MachineCode - @item.MachineName</td>
+                <td>@item.AlertTypeName</td>
+                <td>@item.SeverityName</td>
+                <td>
+                    <strong>@item.Title</strong>
+                    <div class="text-muted small">@item.Description</div>
+                </td>
+                <td>@item.DetectedAt.ToString("dd/MM/yyyy HH:mm")</td>
+                <td>@item.StatusName</td>
+                <td>
+                    @if (item.Status == 1)
+                    {
+                        <form asp-action="CreateRepair" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <select name="technicianId" class="form-select form-select-sm">
+                                @foreach (var tech in ViewBag.Technicians)
+                                {
+                                    <option value="@tech.Id">@tech.Name</option>
+                                }
+                            </select>
+                            <button class="btn btn-sm btn-primary">Tạo</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

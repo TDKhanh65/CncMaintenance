@@ -1,0 +1,8 @@
+@model CncMaintenance.Web.Models.Schedules.MaintenanceScheduleViewModel
+
+@{
+    ViewData["Title"] = "Sửa lịch";
+}
+
+<h2>Sửa lịch bảo trì</h2>
+@await Html.PartialAsync("_Form", Model)

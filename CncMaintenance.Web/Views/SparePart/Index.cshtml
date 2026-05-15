@@ -1,0 +1,43 @@
+@model List<CncMaintenance.Web.Models.SpareParts.SparePartViewModel>
+
+@{
+    ViewData["Title"] = "Vật tư";
+    var canDelete = Context.Session.GetInt32("RoleId") == 1;
+}
+
+<div class="page-heading">
+    <h2>Vật tư thay thế</h2>
+    <a class="btn btn-success" asp-action="Create">Thêm vật tư</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Mã</th>
+            <th>Tên vật tư</th>
+            <th>Đơn vị</th>
+            <th>Đơn giá</th>
+            <th>Tồn kho</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.PartCode</td>
+                <td>@item.PartName</td>
+                <td>@item.Unit</td>
+                <td>@item.UnitPrice.ToString("N0") đ</td>
+                <td>@item.StockQuantity</td>
+                <td>
+                    <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+                    @if (canDelete)
+                    {
+                        <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('Xóa vật tư này?')">Xóa</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

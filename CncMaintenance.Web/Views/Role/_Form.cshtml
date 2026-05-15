@@ -1,0 +1,40 @@
+@model CncMaintenance.Web.Models.Users.RoleViewModel
+
+<form method="post" class="app-form">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-3">
+        <label>Tên vai trò</label>
+        <input asp-for="RoleName" class="form-control" />
+    </div>
+    <div class="form-check mb-3">
+        <input asp-for="IsActive" class="form-check-input" />
+        <label class="form-check-label">Hoạt động</label>
+    </div>
+
+    <div class="permission-box mb-4">
+        <div class="permission-box-heading">
+            <label class="mb-1">Quyền của vai trò</label>
+            <p>Tick các chức năng mà vai trò này được phép sử dụng.</p>
+        </div>
+
+        <div class="permission-grid">
+            @foreach (var permission in Model.Permissions)
+            {
+                var isChecked = Model.SelectedPermissionIds.Contains(permission.Id);
+                <label class="permission-item">
+                    <input type="checkbox"
+                           name="SelectedPermissionIds"
+                           value="@permission.Id"
+                           checked="@isChecked" />
+                    <span>
+                        <strong>@permission.PermissionName</strong>
+                        <small>@permission.PermissionCode</small>
+                    </span>
+                </label>
+            }
+        </div>
+    </div>
+
+    <button class="btn btn-primary">Lưu</button>
+    <a class="btn btn-secondary" asp-action="Index">Quay lại</a>
+</form>

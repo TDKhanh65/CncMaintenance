@@ -1,0 +1,8 @@
+@model CncMaintenance.Web.Models.Users.UserViewModel
+
+@{
+    ViewData["Title"] = "Thêm người dùng";
+}
+
+<h2>Thêm người dùng</h2>
+@await Html.PartialAsync("_Form", Model)

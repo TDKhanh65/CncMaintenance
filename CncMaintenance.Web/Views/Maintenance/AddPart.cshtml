@@ -1,0 +1,26 @@
+@model CncMaintenance.Web.Models.Maintenance.AddPartToLogViewModel
+
+@{
+    ViewData["Title"] = "Thêm vật tư";
+}
+
+<h2>Thêm vật tư vào phiếu</h2>
+
+<form asp-action="AddPart" method="post" class="app-form">
+    <input type="hidden" asp-for="MaintenanceLogId" />
+    <div class="mb-3">
+        <label>Vật tư</label>
+        <select asp-for="PartId" class="form-control">
+            @foreach (var part in ViewBag.Parts)
+            {
+                <option value="@part.Id">@part.Name</option>
+            }
+        </select>
+    </div>
+    <div class="mb-3">
+        <label>Số lượng</label>
+        <input asp-for="Quantity" class="form-control" type="number" min="1" />
+    </div>
+    <button class="btn btn-primary">Thêm</button>
+    <a class="btn btn-secondary" asp-action="Details" asp-route-id="@Model.MaintenanceLogId">Quay lại</a>
+</form>

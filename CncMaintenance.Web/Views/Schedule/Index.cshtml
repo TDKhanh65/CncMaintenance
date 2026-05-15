@@ -1,0 +1,51 @@
+@model List<CncMaintenance.Web.Models.Schedules.MaintenanceScheduleViewModel>
+
+@{
+    ViewData["Title"] = "Lịch bảo trì";
+    var canDelete = Context.Session.GetInt32("RoleId") == 1;
+}
+
+<div class="page-heading">
+    <h2>Lịch bảo trì</h2>
+    <a class="btn btn-success" asp-action="Create">Thêm lịch</a>
+</div>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Máy</th>
+            <th>Công việc</th>
+            <th>Chu kỳ</th>
+            <th>Lần cuối</th>
+            <th>Hạn tiếp theo</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MachineCode - @item.MachineName</td>
+                <td>@item.TaskName</td>
+                <td>@item.FrequencyDays ngày</td>
+                <td>@(item.LastMaintenanceDate?.ToString("dd/MM/yyyy") ?? "-")</td>
+                <td>@item.NextDueDate.ToString("dd/MM/yyyy")</td>
+                <td>@item.StatusName</td>
+                <td>
+                    <div class="table-actions">
+                        <form asp-action="CompleteMaintenance" method="post">
+                            <input type="hidden" name="id" value="@item.Id" />
+                            <button class="btn btn-success btn-sm" onclick="return confirm('Xác nhận đã bảo trì công việc này?')">Đã bảo trì</button>
+                        </form>
+                        <a class="btn btn-primary btn-sm" asp-action="Edit" asp-route-id="@item.Id">Sửa</a>
+                        @if (canDelete)
+                        {
+                            <a class="btn btn-danger btn-sm" asp-action="Delete" asp-route-id="@item.Id" onclick="return confirm('Xóa lịch này?')">Xóa</a>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
